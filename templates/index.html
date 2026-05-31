@@ -1,0 +1,600 @@
+{% extends "base.html" %}
+{% block title %}VidSnapAI — AI-Powered Reel Generator{% endblock %}
+
+{% block content %}
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 1 — HERO
+══════════════════════════════════════════════════════ -->
+<section class="hero-section">
+    <video autoplay loop muted playsinline class="hero-bg-video">
+        <source src="https://res.cloudinary.com/dfonotyfb/video/upload/v1775585556/dds3_1_rqhg7x.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+
+    <div class="container" style="position:relative;z-index:2;">
+        <div class="hero-content">
+            <div class="hero-badge gsap-reveal">
+                <i class="fas fa-bolt"></i>
+                Now Powered by ElevenLabs v3
+            </div>
+
+            <h1 class="hero-title gsap-reveal">
+                <span class="line1">Create Reels</span>
+                <span class="line2">Like a God.</span>
+            </h1>
+
+            <p class="hero-subtitle gsap-reveal">
+                Upload raw clips. Add an AI voiceover. Get a viral-ready vertical reel in under 60 seconds. No editing skill. No timeline. Just results.
+            </p>
+
+            <div class="hero-actions gsap-reveal">
+                <a href="/create" class="btn-primary-neon magnetic-btn">
+                    <i class="fas fa-wand-magic-sparkles"></i> Create Your First Reel — Free
+                </a>
+                <a href="/gallery" class="btn-ghost magnetic-btn">
+                    <i class="fas fa-play"></i> Watch Examples
+                </a>
+            </div>
+
+            <div class="hero-stats-row gsap-reveal">
+                <div class="hero-stat">
+                    <div class="hero-stat-num">142K+</div>
+                    <div class="hero-stat-label">Reels Created</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">38K+</div>
+                    <div class="hero-stat-label">Creators</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">94</div>
+                    <div class="hero-stat-label">Countries</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">4.9★</div>
+                    <div class="hero-stat-label">Creator Rating</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating film frames decoration -->
+    <div class="hero-film-decor" style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(180deg,transparent,rgba(3,1,8,0.8));z-index:1;pointer-events:none;"></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 2 — FEATURES
+══════════════════════════════════════════════════════ -->
+<section class="section" style="background:linear-gradient(180deg,rgba(3,1,8,0.8) 0%,transparent 100%);">
+    <div class="container">
+        <div class="text-center mb-5 gsap-scroll">
+            <div class="section-label"><i class="fas fa-microchip"></i> What Makes Us Different</div>
+            <h2 class="section-title"><span class="gradient-text">Three Pillars of</span><br>Viral Content Creation</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="feature-card tilt-card gsap-scroll" data-tilt data-tilt-max="10">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-microphone-alt feature-icon"></i>
+                    </div>
+                    <h3>ElevenLabs AI Voices</h3>
+                    <p>The world's most human-sounding AI voices. Choose from dozens of personalities. Your viewers won't know it's AI — and that's the point.</p>
+                    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.06);">
+                        <span style="font-size:0.8rem;color:var(--cyan-light);font-weight:700;">Rachel · Antoni · Bella · Dom</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="feature-card tilt-card gsap-scroll" data-tilt data-tilt-max="10">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-film feature-icon"></i>
+                    </div>
+                    <h3>FFmpeg Precision Stitching</h3>
+                    <p>Military-grade video normalization. Every clip is scaled, cropped, and synchronized to perfect 9:16 vertical format at 30fps. Zero quality loss.</p>
+                    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.06);">
+                        <span style="font-size:0.8rem;color:var(--cyan-light);font-weight:700;">720×1280 · 30fps · libx264</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="feature-card tilt-card gsap-scroll" data-tilt data-tilt-max="10">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-music feature-icon"></i>
+                    </div>
+                    <h3>Intelligent Audio Mixing</h3>
+                    <p>Your voiceover is mixed perfectly at full volume while background soundtracks sit at 15% — an audio balance engineered for maximum retention.</p>
+                    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.06);">
+                        <span style="font-size:0.8rem;color:var(--cyan-light);font-weight:700;">amix · AAC · Auto-sync</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 3 — HOW IT WORKS
+══════════════════════════════════════════════════════ -->
+<section class="section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5 gsap-scroll">
+                <div class="section-label"><i class="fas fa-route"></i> Simple Process</div>
+                <h2 class="section-title">From Raw Clips to<br><span class="gradient-text">Viral Reel</span><br>in 4 Steps.</h2>
+                <p class="section-sub">No learning curve. No timeline editor. No rendering headaches. Just upload, type, and download.</p>
+                <a href="/create" class="btn-primary-neon mt-4 d-inline-flex magnetic-btn">
+                    <i class="fas fa-arrow-right"></i> Start Now
+                </a>
+            </div>
+            <div class="col-lg-7 gsap-scroll">
+                <div style="padding-left:2rem;">
+                    <div class="hiw-step">
+                        <div style="position:relative;">
+                            <div class="hiw-step-num">1</div>
+                            <div class="hiw-connector"></div>
+                        </div>
+                        <div class="hiw-content">
+                            <h3>Upload Your Video Clips</h3>
+                            <p>Drop in 1-5 raw video files from any device. MP4, MOV, AVI — we handle them all. No size restrictions on Pro.</p>
+                        </div>
+                    </div>
+                    <div class="hiw-step">
+                        <div style="position:relative;">
+                            <div class="hiw-step-num">2</div>
+                            <div class="hiw-connector"></div>
+                        </div>
+                        <div class="hiw-content">
+                            <h3>Write Your Voiceover Script</h3>
+                            <p>Type what you want the AI to say. Keep it punchy — 20-50 words performs best. Our AI reads it like a pro narrator.</p>
+                        </div>
+                    </div>
+                    <div class="hiw-step">
+                        <div style="position:relative;">
+                            <div class="hiw-step-num">3</div>
+                            <div class="hiw-connector"></div>
+                        </div>
+                        <div class="hiw-content">
+                            <h3>AI Stitches & Mixes Everything</h3>
+                            <p>ElevenLabs synthesizes your voice. FFmpeg normalizes and stitches your clips. Audio gets mixed. All in under 60 seconds.</p>
+                        </div>
+                    </div>
+                    <div class="hiw-step">
+                        <div class="hiw-step-num" style="background:linear-gradient(135deg, #00ff64, #00f2fe);">4</div>
+                        <div class="hiw-content">
+                            <h3>Download & Go Viral</h3>
+                            <p>Your reel is ready. Download it, post it to Instagram, TikTok, or YouTube Shorts. Watch the numbers climb.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 4 — LIVE STATS
+══════════════════════════════════════════════════════ -->
+<section class="section stats-section">
+    <div class="container">
+        <div class="text-center mb-5 gsap-scroll">
+            <div class="section-label"><i class="fas fa-chart-line"></i> Live Numbers</div>
+            <h2 class="section-title"><span class="gradient-text">The Scale</span> Speaks for Itself</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-6 col-lg-3">
+                <div class="stat-card tilt-card gsap-scroll" data-tilt data-tilt-max="8">
+                    <span class="stat-number" data-target="{{ stats.reels_created }}" data-suffix="+">0</span>
+                    <div class="stat-label">Reels Created</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card tilt-card gsap-scroll" data-tilt data-tilt-max="8">
+                    <span class="stat-number" data-target="{{ stats.creators }}" data-suffix="+">0</span>
+                    <div class="stat-label">Active Creators</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card tilt-card gsap-scroll" data-tilt data-tilt-max="8">
+                    <span class="stat-number" data-target="{{ stats.ai_minutes }}" data-suffix="+">0</span>
+                    <div class="stat-label">AI Minutes Generated</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card tilt-card gsap-scroll" data-tilt data-tilt-max="8">
+                    <span class="stat-number" data-target="{{ stats.countries }}">0</span>
+                    <div class="stat-label">Countries Reached</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 5 — TESTIMONIALS
+══════════════════════════════════════════════════════ -->
+<section class="section">
+    <div class="container">
+        <div class="text-center mb-5 gsap-scroll">
+            <div class="section-label"><i class="fas fa-star"></i> Creator Stories</div>
+            <h2 class="section-title">The Creators <span class="gradient-text">Who Swear By Us</span></h2>
+        </div>
+        <div class="row g-4">
+            {% for t in testimonials %}
+            <div class="col-lg-4">
+                <div class="testimonial-card tilt-card gsap-scroll" data-tilt data-tilt-max="8">
+                    <div class="stars">{% for i in range(t.stars) %}★{% endfor %}</div>
+                    <p class="testimonial-text">{{ t.text }}</p>
+                    <div class="testimonial-author">
+                        <img src="{% if t.avatar.startswith('http') %}{{ t.avatar }}{% else %}{{ url_for('static', filename=t.avatar) }}{% endif %}" class="author-avatar" alt="{{ t.name }}">
+                        <div>
+                            <div class="author-name">{{ t.name }}</div>
+                            <div class="author-handle">{{ t.handle }}</div>
+                        </div>
+                        <div class="platform-badge">{{ t.platform }}</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 5.5 — INTERACTIVE AI SCRIPT COACH
+══════════════════════════════════════════════════════ -->
+<section class="section" style="background:rgba(7,3,15,0.4);">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5 gsap-scroll">
+                <div class="section-label"><i class="fas fa-wand-magic-sparkles"></i> AI Script Coach</div>
+                <h2 class="section-title">Draft a Viral Script<br><span class="gradient-text">Instantly.</span></h2>
+                <p class="section-sub">Struggling with what to say? Select your niche, type your topic, and our AI coach will write a high-retention hook and narrative. Use it directly in the generator!</p>
+                <div class="glass-panel" style="padding:1.5rem;margin-top:2rem;border-color:rgba(0,242,254,0.15);background:rgba(10, 6, 22, 0.88);">
+                    <div style="font-size:0.85rem;color:var(--text-muted);line-height:1.6;">
+                        <i class="fas fa-lightbulb" style="color:var(--cyan);margin-right:0.5rem;"></i>
+                        <strong>Did you know?</strong> Reels with a strong 3-second visual or statement hook have 3.4x higher chances of getting pushed by the algorithm.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-7 gsap-scroll">
+                <div class="glass-panel" style="padding:2.5rem;position:relative;">
+                    <div class="glass-panel-glow"></div>
+                    
+                    <div id="generatorInputArea">
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="contact-label">Niche Format</label>
+                                <select id="scriptNiche" class="contact-input" style="cursor:pointer;">
+                                    <option value="tech">💡 Tech / Educational</option>
+                                    <option value="motivation">🔥 Motivation / Fitness</option>
+                                    <option value="asmr">🌙 Relaxing / ASMR</option>
+                                    <option value="finance">💰 Finance / Wealth</option>
+                                    <option value="story">🎭 Storytelling / Mystery</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="contact-label">Script Tone</label>
+                                <select id="scriptTone" class="contact-input" style="cursor:pointer;">
+                                    <option value="energetic">Energetic / Hype</option>
+                                    <option value="professional">Professional / Deep</option>
+                                    <option value="mysterious">Mysterious / Suspenseful</option>
+                                    <option value="chill">Chill / Conversational</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="contact-label">What is your reel about?</label>
+                                <input type="text" id="scriptTopic" class="contact-input" placeholder="e.g. 3 secret AI websites, how to wake up at 5am, making the perfect espresso" required>
+                            </div>
+                        </div>
+                        
+                        <button type="button" onclick="generateAIScript()" class="btn-primary-neon magnetic-btn w-100" style="padding:1rem;">
+                            <i class="fas fa-sparkles"></i> Generate Viral Script
+                        </button>
+                    </div>
+
+                    <!-- Loader (hidden initially) -->
+                    <div id="generatorLoader" style="display:none;text-align:center;padding:3rem 0;">
+                        <i class="fas fa-spinner fa-spin" style="font-size:2.5rem;color:var(--cyan);margin-bottom:1rem;"></i>
+                        <div style="font-weight:700;color:#fff;">Stitching Hook...</div>
+                        <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.4rem;">Analyzing high-retention phrases</div>
+                    </div>
+
+                    <!-- Result (hidden initially) -->
+                    <div id="generatorResultArea" style="display:none;margin-top:0.5rem;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                            <span style="font-weight:800;font-size:0.95rem;color:var(--cyan-light);"><i class="fas fa-check-circle"></i> Script Optimized!</span>
+                            <button type="button" onclick="resetScriptCoach()" class="btn-ghost" style="padding:0.4rem 1rem;font-size:0.8rem;border-radius:50px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#fff;"><i class="fas fa-redo"></i> Reset</button>
+                        </div>
+                        <div style="background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:1.5rem;position:relative;margin-bottom:1.5rem;">
+                            <div style="position:absolute;top:0.6rem;right:0.8rem;font-size:0.7rem;background:rgba(112,0,255,0.15);border:1px solid rgba(112,0,255,0.3);color:var(--primary-light);padding:0.2rem 0.5rem;border-radius:4px;font-weight:700;letter-spacing:0.5px;">9:16 OPTIMIZED</div>
+                            <p id="generatedScriptText" style="line-height:1.8;color:#fff;font-size:1.02rem;margin:0;white-space:pre-line;font-family:inherit;"></p>
+                        </div>
+                        <a id="useScriptCta" href="/create" class="btn-primary-neon magnetic-btn w-100 text-center" style="padding:1.1rem;text-decoration:none;display:block;">
+                            <i class="fas fa-wand-magic-sparkles"></i> Use Script to Create Reel
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 6 — BLOG PREVIEW
+══════════════════════════════════════════════════════ -->
+<section class="section" style="background:linear-gradient(180deg,rgba(112,0,255,0.03) 0%,transparent 100%);">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-5 flex-wrap gap-3 gsap-scroll">
+            <div>
+                <div class="section-label"><i class="fas fa-pen-nib"></i> Latest Insights</div>
+                <h2 class="section-title" style="margin-bottom:0;">Creator <span class="gradient-text">Intelligence</span></h2>
+            </div>
+            <a href="/blog" class="btn-ghost magnetic-btn" style="white-space:nowrap;">
+                All Articles <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+        <div class="row g-4">
+            {% for post in recent_posts %}
+            <div class="col-lg-4">
+                <a href="/blog/{{ post.slug }}" class="blog-card tilt-card gsap-scroll" data-tilt data-tilt-max="8">
+                    <div class="blog-img-wrap">
+                        <img src="{% if post.image.startswith('http') %}{{ post.image }}{% else %}{{ url_for('static', filename=post.image) }}{% endif %}" alt="{{ post.title }}">
+                        <span class="blog-category-badge">{{ post.category }}</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar-alt me-1"></i>{{ post.date }}</span>
+                            <span><i class="fas fa-clock me-1"></i>{{ post.read_time }}</span>
+                        </div>
+                        <div class="blog-title">{{ post.title }}</div>
+                        <p class="blog-excerpt">{{ post.excerpt[:100] }}...</p>
+                        <div class="blog-read-more">Read Article <i class="fas fa-arrow-right"></i></div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 7 — CTA BANNER
+══════════════════════════════════════════════════════ -->
+<section class="section">
+    <div class="container">
+        <div class="glass-panel text-center gsap-scroll" style="background:linear-gradient(135deg,rgba(112,0,255,0.12),rgba(0,242,254,0.06));border-color:rgba(112,0,255,0.3);padding:5rem 3rem;">
+            <div class="glass-panel-glow"></div>
+            <div class="section-label mx-auto mb-3"><i class="fas fa-rocket"></i> Get Started</div>
+            <h2 class="section-title mx-auto" style="max-width:700px;">
+                Your Next Viral Reel Is<br><span class="gradient-text">60 Seconds Away.</span>
+            </h2>
+            <p class="section-sub mx-auto mb-5" style="max-width:500px;">
+                No signup. No credit card. Just upload, generate, and dominate your feed.
+            </p>
+            <div class="hero-actions justify-content-center">
+                <a href="/create" class="btn-primary-neon magnetic-btn" style="font-size:1.1rem;padding:1.2rem 3rem;">
+                    <i class="fas fa-wand-magic-sparkles"></i> Create Free Reel Now
+                </a>
+                <a href="/pricing" class="btn-ghost magnetic-btn">
+                    View Pricing <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function cleanTopic(topic) {
+    let clean = topic.trim();
+    // Remove trailing periods or spaces
+    clean = clean.replace(/[\.\s\?]+$/, "");
+    
+    // Remove starting fillers to blend grammatically
+    const fillers = [
+        /^how to make a /i,
+        /^how to make /i,
+        /^how to /i,
+        /^about /i,
+        /^why you should /i,
+        /^why /i,
+        /^secrets of /i,
+        /^secret of /i,
+        /^the truth about /i,
+        /^making the /i,
+        /^making a /i,
+        /^making /i,
+        /^secrets to /i,
+        /^secret to /i
+    ];
+    
+    for (let rx of fillers) {
+        if (rx.test(clean)) {
+            clean = clean.replace(rx, "");
+            break;
+        }
+    }
+    
+    // Lowercase first letter if it is english to keep it blending seamlessly
+    if (clean && /^[a-zA-Z]/.test(clean)) {
+        clean = clean.charAt(0).toLowerCase() + clean.slice(1);
+    }
+    
+    return clean;
+}
+
+const templates = {
+    tech: {
+        energetic: (topic) => {
+            const clean = cleanTopic(topic);
+            const isPlural = /websites|hacks|secrets|tools|apps|sites|tips/i.test(clean);
+            const startPhrase = isPlural 
+                ? `these secret ${clean}` 
+                : `the absolute truth about ${clean}`;
+            
+            return `🚨 STOP scrolling! Here's ${startPhrase} that no one is telling you.\n\nMost people think it's complicated, but you actually only need one simple workflow.\n\nIt literally does all the heavy lifting for you in seconds.\n\nSave this reel right now so you don't lose it, and drop a follow for daily hacks!`;
+        },
+        professional: (topic) => {
+            const clean = cleanTopic(topic);
+            return `In today's fast-paced digital landscape, mastering ${clean} is no longer optional—it is a critical leverage point.\n\nImplementing this single workflow will save you over 15 hours of manual effort every single week.\n\nHere is exactly how it works in three clear steps.\n\nBookmark this case study for reference, and visit our creator studio to scale your output.`;
+        },
+        mysterious: (topic) => {
+            const clean = cleanTopic(topic);
+            return `They really don't want you to know about this ${clean} protocol...\n\nI was browsing through secure developer archives at 3 AM when I stumbled upon this hidden system.\n\nIt lets you bypass the entire standard queue and get instant results.\n\nType "ACCESS" in the comments, and I'll send you the direct, secure link.`;
+        },
+        chill: (topic) => {
+            const clean = cleanTopic(topic);
+            return `Hey guys, just wanted to share this super chill way I handle ${clean}.\n\nNo complex tools, no expensive monthly subscriptions, just a dead-simple trick that anyone can set up in 5 minutes.\n\nLet me know if this helps you out, and hit follow for more easy setups.`;
+        }
+    },
+    motivation: {
+        energetic: (topic) => {
+            const clean = cleanTopic(topic);
+            return `Listen to me carefully: mastering ${clean} is the only thing standing between you and your absolute potential.\n\nWhile others are sleeping, you must be out there grinding, pushing your limits every single day.\n\nNo excuses. No turning back. Wake up and conquer it today!\n\nShare this with someone who needs a wake-up call right now!`;
+        },
+        professional: (topic) => {
+            const clean = cleanTopic(topic);
+            return `Success in ${clean} is not built on random bursts of inspiration—it is the direct result of compounding daily habits.\n\nWhen you commit to a systematic, disciplined daily routine, progress becomes mathematically inevitable.\n\nKeep showing up, keep building, and stay disciplined.\n\nFollow for daily strategies on peak performance.`;
+        },
+        mysterious: (topic) => {
+            const clean = cleanTopic(topic);
+            return `There is a silent battle happening inside your mind when it comes to ${clean}...\n\nMost people quit right before the breakthrough because they cannot face the quiet struggle.\n\nBut that friction is exactly where your growth is hiding.\n\nAre you ready to unlock it? Save this and start tonight.`;
+        },
+        chill: (topic) => {
+            const clean = cleanTopic(topic);
+            return `Just a quick reminder: you don't have to be perfect at ${clean} right away.\n\nJust take one small step today. Even a 1% daily improvement adds up to a massive shift over time.\n\nBe patient with yourself, stay consistent, and enjoy the journey.`;
+        }
+    },
+    asmr: {
+        energetic: (topic) => {
+            const clean = cleanTopic(topic);
+            return `✨ Elevate your vibe instantly with this magical ${clean} routine. ✨\n\nFeel the electric energy as you light the incense, breathe in deeply, and focus your mind.\n\nLet's get centered and make today absolutely amazing.\n\nDouble tap if you felt the positive shift!`;
+        },
+        professional: (topic) => {
+            const clean = cleanTopic(topic);
+            return `Research shows that sensory relaxation practices like ${clean} can reduce daily stress metrics by up to 40%.\n\nTake a slow, deep breath. Focus on the gentle, soft sounds of your environment.\n\nRepeat this simple exercise daily to enhance your focus and cognitive clarity.\n\nSubscribe for science-backed mindfulness.`;
+        },
+        mysterious: (topic) => {
+            const clean = cleanTopic(topic);
+            return `Close your eyes... hear the whisper of ${clean} surrounding you...\n\nThere is a deep, quiet space within you that is waiting to be explored.\n\nLet the ambient sounds wash away all tension as you drift into absolute calm.\n\nSleep peacefully, and follow for nightly tranquility.`;
+        },
+        chill: (topic) => {
+            const clean = cleanTopic(topic);
+            return `Hey... just pause for a second. Let's do some chill ${clean} together.\n\nNo rush, no stress, just pure relaxation.\n\nBreathe in... hold it... and let it all go.\n\nSave this for whenever you need a quick mental break.`;
+        }
+    },
+    finance: {
+        energetic: (topic) => {
+            const clean = cleanTopic(topic);
+            return `🚨 Stop trading your time for pennies! Here's how mastering ${clean} can unlock massive financial freedom.\n\nWhile the 9-to-5 crowd is stuck on the treadmill, smart investors are compounding passive income daily.\n\nDon't miss the boat this time. Start today!\n\nComment "FREEDOM" below and I'll send you my complete startup blueprint!`;
+        },
+        professional: (topic) => {
+            const clean = cleanTopic(topic);
+            return `When analyzing ${clean}, standard wealth-building models emphasize risk mitigation and asset diversification.\n\nBy leveraging this specific structural approach, you can systematically optimize your long-term returns.\n\nThis is the secret of the top 1% of wealth builders.\n\nFollow for institutional-grade financial analysis.`;
+        },
+        mysterious: (topic) => {
+            const clean = cleanTopic(topic);
+            return `The financial system is rigged, and they are keeping this ${clean} hack completely hidden from the public...\n\nThey want you in debt, but once you understand how this simple interest loophole works, you become the bank.\n\nSave this video before they force me to take it down.`;
+        },
+        chill: (topic) => {
+            const clean = cleanTopic(topic);
+            return `Let's talk about ${clean} without all the confusing jargon.\n\nIt's actually super simple: you just set up this one automated account, put in a few bucks a week, and let compounding do its thing.\n\nIt's that easy. Hit follow for more stress-free money tips.`;
+        }
+    },
+    story: {
+        energetic: (topic) => {
+            const clean = cleanTopic(topic);
+            return `This is the shocking story of how ${clean} changed history forever!\n\nNobody believed it was possible until one mastermind decided to rewrite all the rules.\n\nWhat happened next will blow your mind!\n\nShare this video and drop a follow for more crazy historical facts!`;
+        },
+        professional: (topic) => {
+            const clean = cleanTopic(topic);
+            return `Historical archives reveal that the development of ${clean} was shaped by a series of highly unconventional decisions.\n\nBy examining these pivotal moments, we gain profound insights into modern human behavior.\n\nHere is the detailed chronology of how it unfolded.\n\nFollow for meticulously researched historical deep dives.`;
+        },
+        mysterious: (topic) => {
+            const clean = cleanTopic(topic);
+            return `In 1962, a highly classified experiment involving ${clean} was completely erased from government records...\n\nBut a single document survived, revealing a terrifying truth about human consciousness.\n\nWhat they found will leave you sleepless.\n\nPart two is dropping tomorrow—hit follow so you don't miss it.`;
+        },
+        chill: (topic) => {
+            const clean = cleanTopic(topic);
+            return `So, let me tell you this super interesting story about ${clean}.\n\nIt starts with this regular guy who had a really weird idea one afternoon, and ended up accidentally starting a massive movement.\n\nIt's wild how life works. Drop a follow for more casual storytimes.`;
+        }
+    }
+};
+
+function generateAIScript() {
+    const niche = document.getElementById("scriptNiche").value;
+    const tone = document.getElementById("scriptTone").value;
+    const topic = document.getElementById("scriptTopic").value.trim();
+    
+    if (!topic) {
+        alert("Please enter a topic for your reel!");
+        return;
+    }
+    
+    const inputArea = document.getElementById("generatorInputArea");
+    const loader = document.getElementById("generatorLoader");
+    const resultArea = document.getElementById("generatorResultArea");
+    const textEl = document.getElementById("generatedScriptText");
+    const useCta = document.getElementById("useScriptCta");
+    
+    inputArea.style.display = "none";
+    loader.style.display = "block";
+    
+    const loadingPhases = [
+        "Analyzing hook metrics...",
+        "Optimizing narrative structure...",
+        "Formulating psychological triggers...",
+        "Formatting 9:16 layout..."
+    ];
+    
+    let phaseIdx = 0;
+    const loaderSub = loader.querySelector("div[style*='font-size:0.8rem']");
+    const loaderTimer = setInterval(() => {
+        if (phaseIdx < loadingPhases.length - 1) {
+            phaseIdx++;
+            if (loaderSub) loaderSub.textContent = loadingPhases[phaseIdx];
+        }
+    }, 300);
+    
+    setTimeout(() => {
+        clearInterval(loaderTimer);
+        loader.style.display = "none";
+        resultArea.style.display = "block";
+        
+        const builderFn = templates[niche][tone];
+        const scriptText = builderFn(topic);
+        
+        // Dynamic href for creator page
+        useCta.href = "/create?script=" + encodeURIComponent(scriptText);
+        
+        // Streaming typing effect
+        textEl.textContent = "";
+        const words = scriptText.split(" ");
+        let wordIdx = 0;
+        
+        const typer = setInterval(() => {
+            if (wordIdx < words.length) {
+                textEl.textContent += (wordIdx === 0 ? "" : " ") + words[wordIdx];
+                wordIdx++;
+            } else {
+                clearInterval(typer);
+            }
+        }, 30);
+        
+    }, 1300);
+}
+
+function resetScriptCoach() {
+    document.getElementById("generatorResultArea").style.display = "none";
+    document.getElementById("generatorInputArea").style.display = "block";
+    document.getElementById("scriptTopic").value = "";
+}
+</script>
+{% endblock %}

@@ -1,0 +1,523 @@
+{% extends "base.html" %}
+{% block title %}Pricing — Free, Pro & Enterprise | VidSnapAI{% endblock %}
+
+{% block content %}
+
+<section class="page-hero section-sm" style="padding-top:7rem;">
+    <div class="container text-center">
+        <div class="section-label mx-auto gsap-reveal"><i class="fas fa-tag"></i> Simple Pricing</div>
+        <h1 class="section-title gsap-reveal">Create More.<br><span class="gradient-text">Pay Less.</span></h1>
+        <p class="section-sub mx-auto gsap-reveal" style="max-width:520px;">
+            Start free. Upgrade when you're ready. No hidden fees. No contracts. Cancel anytime.
+        </p>
+    </div>
+</section>
+
+<section class="section" style="padding-top:2rem;">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+
+            <!-- FREE -->
+            <div class="col-lg-4">
+                <div class="pricing-card tilt-card gsap-scroll" data-tilt data-tilt-max="8">
+                    <div class="pricing-plan">Free Forever</div>
+                    <div class="pricing-price">₹0 <span>/ month</span></div>
+                    <p class="pricing-desc">Perfect for creators just getting started. Full access to core features with generous limits.</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 5 Reels per month</li>
+                        <li><i class="fas fa-check"></i> Up to 3 clips per reel</li>
+                        <li><i class="fas fa-check"></i> Google TTS voices</li>
+                        <li><i class="fas fa-check"></i> 720×1280 vertical output</li>
+                        <li><i class="fas fa-check"></i> Background music (3 tracks)</li>
+                        <li><i class="fas fa-check"></i> Gallery storage (7 days)</li>
+                        <li class="disabled"><i class="fas fa-times"></i> ElevenLabs AI voices</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Priority processing</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Bulk reel creation</li>
+                    </ul>
+                    <a href="/create" class="btn-ghost magnetic-btn d-block text-center" style="padding:1rem;">
+                        Get Started Free
+                    </a>
+                </div>
+            </div>
+
+            <!-- PRO (featured) -->
+            <div class="col-lg-4">
+                <div class="pricing-card featured tilt-card gsap-scroll" data-tilt data-tilt-max="8">
+                    <div class="pricing-badge">Most Popular</div>
+                    <div class="pricing-plan" style="color:var(--cyan-light);">Pro Creator</div>
+                    <div class="pricing-price" style="background:linear-gradient(135deg,var(--cyan),var(--primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">₹199 <span style="background:none;-webkit-text-fill-color:var(--text-muted);">/ month</span></div>
+                    <p class="pricing-desc">For serious creators who post consistently and need the best AI voices.</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> <strong>50 Reels per month</strong></li>
+                        <li><i class="fas fa-check"></i> Up to 10 clips per reel</li>
+                        <li><i class="fas fa-check"></i> <strong>ElevenLabs AI voices</strong></li>
+                        <li><i class="fas fa-check"></i> 4K-ready vertical output</li>
+                        <li><i class="fas fa-check"></i> 20+ background music tracks</li>
+                        <li><i class="fas fa-check"></i> Gallery storage (permanent)</li>
+                        <li><i class="fas fa-check"></i> Priority processing (2× speed)</li>
+                        <li><i class="fas fa-check"></i> Custom voice cloning (beta)</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Bulk reel creation</li>
+                    </ul>
+                    <button onclick="openCheckout('Pro Creator', 199)" class="btn-primary-neon magnetic-btn d-block text-center w-100 border-0" style="padding:1rem;">
+                        <i class="fas fa-rocket"></i> Start Pro — ₹199/mo
+                    </button>
+                </div>
+            </div>
+
+            <!-- ENTERPRISE -->
+            <div class="col-lg-4">
+                <div class="pricing-card tilt-card gsap-scroll" data-tilt data-tilt-max="8">
+                    <div class="pricing-plan">Enterprise</div>
+                    <div class="pricing-price">₹499 <span>/ month</span></div>
+                    <p class="pricing-desc">For agencies, brands, and power users who create content at scale every single day.</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> <strong>Unlimited Reels</strong></li>
+                        <li><i class="fas fa-check"></i> Unlimited clips per reel</li>
+                        <li><i class="fas fa-check"></i> <strong>All ElevenLabs voices</strong></li>
+                        <li><i class="fas fa-check"></i> 4K HDR output</li>
+                        <li><i class="fas fa-check"></i> Full music library (100+ tracks)</li>
+                        <li><i class="fas fa-check"></i> Permanent unlimited storage</li>
+                        <li><i class="fas fa-check"></i> <strong>Bulk reel creation (CSV)</strong></li>
+                        <li><i class="fas fa-check"></i> API access</li>
+                        <li><i class="fas fa-check"></i> Dedicated support + SLA</li>
+                    </ul>
+                    <button onclick="openCheckout('Enterprise', 499)" class="btn-ghost magnetic-btn d-block text-center w-100 border-0" style="padding:1rem;">
+                        Upgrade to Enterprise — ₹499/mo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="text-center mt-5 gsap-scroll">
+            <h3 style="font-size:1.8rem;font-weight:900;margin-bottom:0.5rem;">Have Questions?</h3>
+            <p style="color:var(--text-muted);margin-bottom:2rem;">We've got answers. Or just <a href="/contact" style="color:var(--cyan-light);">reach out directly</a>.</p>
+        </div>
+
+        <div class="row g-3 gsap-scroll">
+            {% set faqs = [
+                ('Can I upgrade or downgrade anytime?', 'Yes. Plan changes take effect immediately. Downgrading? Your reels remain accessible until the billing cycle ends.'),
+                ('Is my first reel really free?', 'Always. No credit card required for the Free plan. We want you to experience the quality before committing.'),
+                ('What payment methods do you accept?', 'All major cards (Visa, Mastercard, Amex), PayPal, and crypto (Bitcoin, ETH) on Enterprise plans.'),
+                ('Do I own the reels I create?', "100%. Your content is yours. We don't claim any rights. You own everything you create on VidSnapAI.")
+            ] %}
+            {% for q, a in faqs %}
+            <div class="col-lg-6">
+                <div class="glass-panel" style="padding:1.8rem 2rem;">
+                    <div style="font-weight:800;margin-bottom:0.5rem;color:#fff;">{{ q }}</div>
+                    <div style="color:var(--text-muted);font-size:0.9rem;line-height:1.6;">{{ a }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Money back banner -->
+        <div class="glass-panel text-center gsap-scroll mt-5" style="padding:3rem;background:linear-gradient(135deg,rgba(0,255,100,0.05),transparent);border-color:rgba(0,255,100,0.2);">
+            <i class="fas fa-shield-alt" style="font-size:2.5rem;color:#00ff64;margin-bottom:1rem;display:block;"></i>
+            <h4 style="font-weight:900;font-size:1.5rem;margin-bottom:0.5rem;">14-Day Money-Back Guarantee</h4>
+            <p style="color:var(--text-muted);max-width:500px;margin:0 auto;">Not satisfied in the first 14 days? We'll refund 100%, no questions asked. We're that confident you'll love it.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- Modal overlay container -->
+<div id="checkoutModal" class="checkout-overlay" style="display:none;">
+    <div class="checkout-modal-card glass-panel">
+        <button class="checkout-close" onclick="closeCheckout()">×</button>
+        
+        <!-- Form Step -->
+        <div id="checkoutFormStep">
+            <h3 class="gradient-text mb-2" style="font-weight:900;"><i class="fas fa-shield-halved"></i> Secure Checkout</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1.5rem;">Upgrading your tier to <strong id="selectedPlanName" style="color:var(--cyan-light);">Pro Creator</strong>.</p>
+            
+            <!-- Payment Method Tabs -->
+            <div class="payment-tabs mb-4" style="display:flex;gap:0.5rem;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:0.3rem;">
+                <button type="button" class="pay-tab-btn active" onclick="switchPayTab('card')" style="flex:1;">
+                    <i class="far fa-credit-card"></i> Card
+                </button>
+                <button type="button" class="pay-tab-btn" onclick="switchPayTab('upi')" style="flex:1;">
+                    <i class="fas fa-qrcode"></i> UPI / QR Code
+                </button>
+            </div>
+            
+            <form id="payForm" onsubmit="processPayment(event)">
+                <div class="mb-3">
+                    <label class="contact-label">Email Address</label>
+                    <input type="email" required class="contact-input" placeholder="you@example.com" id="payEmail">
+                </div>
+                
+                <!-- Card Section Wrapper -->
+                <div id="cardFieldsWrapper">
+                    <div class="mb-3">
+                        <label class="contact-label">Card Number</label>
+                        <div style="position:relative;">
+                            <input type="text" required class="contact-input" placeholder="4111 1111 1111 1111" id="payCard" maxlength="19" oninput="formatCard(this)">
+                            <i id="cardBrandIcon" class="far fa-credit-card" style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--text-dim);font-size:1.2rem;"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <label class="contact-label">Expiry Date</label>
+                            <input type="text" required class="contact-input" placeholder="MM/YY" id="payExpiry" maxlength="5" oninput="formatExpiry(this)">
+                        </div>
+                        <div class="col-6">
+                            <label class="contact-label">CVV / CVC</label>
+                            <input type="password" required class="contact-input" placeholder="123" id="payCvv" maxlength="3" oninput="formatCvv(this)">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- UPI & Scanner Wrapper -->
+                <div id="upiFieldsWrapper" style="display:none;">
+                    <div class="text-center mb-3">
+                        <div class="upi-qr-scanner-box">
+                            <svg class="upi-qr-svg" width="100%" height="100%" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 4px rgba(0, 242, 254, 0.4));">
+                                <!-- Outer Corners -->
+                                <rect x="2" y="2" width="22" height="22" rx="4" stroke="var(--cyan)" stroke-width="3"/>
+                                <rect x="7" y="7" width="12" height="12" rx="2" fill="var(--cyan)"/>
+                                
+                                <rect x="76" y="2" width="22" height="22" rx="4" stroke="var(--cyan)" stroke-width="3"/>
+                                <rect x="81" y="7" width="12" height="12" rx="2" fill="var(--cyan)"/>
+                                
+                                <rect x="2" y="76" width="22" height="22" rx="4" stroke="var(--cyan)" stroke-width="3"/>
+                                <rect x="7" y="81" width="12" height="12" rx="2" fill="var(--cyan)"/>
+                                
+                                <!-- Mini alignment tracker -->
+                                <rect x="76" y="76" width="10" height="10" rx="2" stroke="var(--primary-light)" stroke-width="2"/>
+                                <rect x="80" y="80" width="2" height="2" fill="var(--primary-light)"/>
+                                
+                                <!-- Fake Cybernetic QR Data Grid Patterns -->
+                                <path d="M 35 5 L 65 5 M 35 12 L 45 12 M 55 12 L 65 12 M 35 19 L 50 19 L 50 25 M 60 19 L 65 19" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M 5 35 L 5 65 M 12 35 L 12 45 M 12 55 L 12 65 M 19 35 L 19 50 L 25 50 M 19 60 L 19 65" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M 76 35 L 95 35 M 80 42 L 95 42 M 76 50 L 85 50 M 90 50 L 95 50 L 95 65" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M 35 76 L 65 76 M 35 83 L 45 83 M 55 83 L 65 83 M 35 90 L 50 90 M 60 90 L 65 90" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round"/>
+                                
+                                <!-- Center Abstract Cyber Core Grid blocks -->
+                                <rect x="35" y="35" width="8" height="8" rx="1.5" fill="var(--primary)"/>
+                                <rect x="47" y="35" width="6" height="14" rx="1.5" fill="var(--cyan)"/>
+                                <rect x="57" y="35" width="8" height="6" rx="1.5" fill="var(--primary)"/>
+                                
+                                <rect x="35" y="47" width="10" height="8" rx="1.5" fill="var(--cyan)"/>
+                                <rect x="49" y="52" width="16" height="8" rx="1.5" fill="var(--primary)"/>
+                                
+                                <rect x="35" y="59" width="12" height="6" rx="1.5" fill="var(--cyan)"/>
+                                <rect x="52" y="62" width="8" height="8" rx="1.5" fill="var(--cyan)"/>
+                                <rect x="63" y="47" width="4" height="10" rx="1" fill="var(--primary)"/>
+                            </svg>
+                        </div>
+                        <p style="color:var(--text-muted);font-size:0.78rem;margin-bottom:0.2rem;">Scan the cyber-code instantly using any UPI app</p>
+                        <div class="upi-brand-badges">
+                            <span class="upi-badge-icon badge-gpay">GPay</span>
+                            <span class="upi-badge-icon badge-phonepe">PhonePe</span>
+                            <span class="upi-badge-icon badge-paytm">Paytm</span>
+                            <span class="upi-badge-icon badge-upi">UPI</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="contact-label">UPI ID (VPA)</label>
+                        <input type="text" class="contact-input" placeholder="username@bank" id="payUpiId">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary-neon w-100" style="padding:1rem;" id="checkoutPayBtn">
+                    Pay <span id="payAmountDisplay">₹199</span> Now
+                </button>
+            </form>
+        </div>
+        
+        <!-- Loader State -->
+        <div id="checkoutLoaderStep" style="display:none;text-align:center;padding:3.5rem 0;">
+            <div class="spinner-border mb-3" style="width: 3.5rem; height: 3.5rem; color:var(--cyan);" role="status"></div>
+            <h4 style="font-weight:800;color:#fff;" id="loaderTitle">Verifying Transaction...</h4>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin-top:0.5rem;" id="loaderSubtitle">Stitching secure encryption tunnels</p>
+        </div>
+        
+        <!-- Success State -->
+        <div id="checkoutSuccessStep" style="display:none;text-align:center;padding:2rem 0;">
+            <div class="success-animation-circle" style="width: 80px; height: 80px; border-radius:50%; border:3px solid #00ff64; display:flex; align-items:center; justify-content:center; margin: 0 auto 1.5rem; color:#00ff64; font-size:2rem; box-shadow:0 0 25px rgba(0,255,100,0.4);">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3 style="font-weight:900;color:#fff;">Payment Successful! 🎉</h3>
+            <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.6;margin:1rem 0 2rem;">Your account is now upgraded to <strong id="successPlanName" style="color:var(--cyan-light);">Pro Creator</strong>! Enjoy unlimited rendering and premium ElevenLabs synthesis.</p>
+            <button onclick="redirectAfterSuccess()" class="btn-primary-neon w-100" style="padding:1rem;">
+                Let's Create Reels
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+.checkout-overlay {
+    position: fixed; inset: 0;
+    background: rgba(3,1,8,0.85);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    z-index: 99999;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.checkout-modal-card {
+    width: 100%; max-width: 500px;
+    background: rgba(10, 6, 22, 0.94) !important;
+    border-color: rgba(112,0,255,0.3) !important;
+    box-shadow: 0 30px 100px rgba(0,0,0,0.8), 0 0 50px rgba(112,0,255,0.15) !important;
+    padding: 3rem 2.5rem !important;
+    position: relative;
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.checkout-close {
+    position: absolute; top: 1rem; right: 1.5rem;
+    background: none; border: none; color: var(--text-muted);
+    font-size: 1.8rem; cursor: pointer; transition: color 0.2s;
+}
+.checkout-close:hover { color: #fff; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* ─── PAYMENT TABS ──────────────────────────────────── */
+.pay-tab-btn {
+    border: none;
+    border-radius: 10px;
+    background: none;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.7rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: all 0.3s ease;
+}
+.pay-tab-btn.active {
+    background: linear-gradient(135deg, var(--primary), var(--cyan)) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+}
+
+.upi-qr-scanner-box {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 1.2rem auto;
+    background: rgba(3, 1, 8, 0.6);
+    border: 2px solid rgba(0, 242, 254, 0.3);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.1), inset 0 0 15px rgba(0, 242, 254, 0.05);
+}
+
+.upi-qr-scanner-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    animation: scanBarAnimation 2.2s infinite ease-in-out;
+    box-shadow: 0 0 12px var(--cyan);
+    z-index: 10;
+}
+
+@keyframes scanBarAnimation {
+    0% { top: 0%; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+.upi-brand-badges {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+    opacity: 0.85;
+}
+
+.upi-badge-icon {
+    font-size: 0.62rem;
+    font-weight: 800;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    color: #fff;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.badge-gpay { background: linear-gradient(135deg, #4285F4, #34A853); }
+.badge-phonepe { background: linear-gradient(135deg, #5F259F, #8E44AD); }
+.badge-paytm { background: linear-gradient(135deg, #00B9F5, #002E6E); }
+.badge-upi { background: linear-gradient(135deg, #FF6F00, #E65100); }
+</style>
+
+<script>
+let activePlan = "";
+let currentPaymentMethod = "card";
+
+function switchPayTab(method) {
+    currentPaymentMethod = method;
+    const tabs = document.querySelectorAll(".pay-tab-btn");
+    const cardTab = tabs[0];
+    const upiTab = tabs[1];
+    const cardFields = document.getElementById("cardFieldsWrapper");
+    const upiFields = document.getElementById("upiFieldsWrapper");
+    
+    // Input elements to toggle required attributes dynamically
+    const payCard = document.getElementById("payCard");
+    const payExpiry = document.getElementById("payExpiry");
+    const payCvv = document.getElementById("payCvv");
+    const payUpiId = document.getElementById("payUpiId");
+    
+    if (method === 'card') {
+        cardTab.classList.add("active");
+        upiTab.classList.remove("active");
+        cardFields.style.display = "block";
+        upiFields.style.display = "none";
+        
+        payCard.required = true;
+        payExpiry.required = true;
+        payCvv.required = true;
+        payUpiId.required = false;
+    } else {
+        cardTab.classList.remove("active");
+        upiTab.classList.add("active");
+        cardFields.style.display = "none";
+        upiFields.style.display = "block";
+        
+        payCard.required = false;
+        payExpiry.required = false;
+        payCvv.required = false;
+        payUpiId.required = true;
+    }
+}
+
+function openCheckout(planName, price) {
+    activePlan = planName;
+    document.getElementById("selectedPlanName").textContent = planName;
+    document.getElementById("payAmountDisplay").textContent = "₹" + price;
+    document.getElementById("payEmail").value = "";
+    document.getElementById("payCard").value = "";
+    document.getElementById("payExpiry").value = "";
+    document.getElementById("payCvv").value = "";
+    if (document.getElementById("payUpiId")) {
+        document.getElementById("payUpiId").value = "";
+    }
+    document.getElementById("cardBrandIcon").className = "far fa-credit-card";
+    
+    // Switch to Card tab by default
+    switchPayTab('card');
+    
+    document.getElementById("checkoutFormStep").style.display = "block";
+    document.getElementById("checkoutLoaderStep").style.display = "none";
+    document.getElementById("checkoutSuccessStep").style.display = "none";
+    document.getElementById("checkoutModal").style.display = "flex";
+}
+
+function closeCheckout() {
+    document.getElementById("checkoutModal").style.display = "none";
+}
+
+function formatCard(input) {
+    let value = input.value.replace(/\D/g, '');
+    let formatted = [];
+    for (let i = 0; i < value.length; i += 4) {
+        formatted.push(value.substr(i, 4));
+    }
+    input.value = formatted.join(' ');
+    
+    // Brand detection
+    const icon = document.getElementById("cardBrandIcon");
+    if (value.startsWith('4')) {
+        icon.className = "fab fa-cc-visa";
+        icon.style.color = "#00f2fe";
+    } else if (value.startsWith('5')) {
+        icon.className = "fab fa-cc-mastercard";
+        icon.style.color = "#ff00a0";
+    } else if (value.startsWith('3')) {
+        icon.className = "fab fa-cc-amex";
+        icon.style.color = "#ffd700";
+    } else {
+        icon.className = "far fa-credit-card";
+        icon.style.color = "var(--text-dim)";
+    }
+}
+
+function formatExpiry(input) {
+    let value = input.value.replace(/\D/g, '');
+    if (value.length > 2) {
+        input.value = value.substr(0, 2) + '/' + value.substr(2, 2);
+    } else {
+        input.value = value;
+    }
+}
+
+function formatCvv(input) {
+    input.value = input.value.replace(/\D/g, '');
+}
+
+function processPayment(e) {
+    e.preventDefault();
+    
+    const loaderTitle = document.getElementById("loaderTitle");
+    const loaderSubtitle = document.getElementById("loaderSubtitle");
+    
+    if (currentPaymentMethod === "card") {
+        loaderTitle.textContent = "Verifying Transaction...";
+        loaderSubtitle.textContent = "Stitching secure encryption tunnels";
+    } else {
+        loaderTitle.textContent = "Verifying UPI Payment...";
+        loaderSubtitle.textContent = "Polled secure scanner server - awaiting callback";
+    }
+    
+    document.getElementById("checkoutFormStep").style.display = "none";
+    document.getElementById("checkoutLoaderStep").style.display = "block";
+    
+    setTimeout(() => {
+        document.getElementById("checkoutLoaderStep").style.display = "none";
+        document.getElementById("checkoutSuccessStep").style.display = "block";
+        document.getElementById("successPlanName").textContent = activePlan;
+        
+        // Save upgraded state inside sessionStorage so that the navbar reflects it immediately!
+        sessionStorage.setItem("vidsnap_premium_tier", activePlan);
+        
+        // Trigger navbar upgrade instantly in case base template handles it
+        updateNavbarPremiumBadge();
+        
+    }, 2200); // 2.2 seconds simulated secure stitch
+}
+
+function redirectAfterSuccess() {
+    window.location.href = "/create";
+}
+
+// Support updating navbar dynamically!
+function updateNavbarPremiumBadge() {
+    const tier = sessionStorage.getItem("vidsnap_premium_tier");
+    if (tier) {
+        // If there's an active nav inner logo, we can append a premium tag
+        const logo = document.querySelector(".nav-logo");
+        if (logo && !document.getElementById("premiumBadge")) {
+            const span = document.createElement("span");
+            span.id = "premiumBadge";
+            span.style.cssText = "font-size:0.6rem;background:linear-gradient(135deg,#ffd700,#ff00a0);color:#030108;padding:0.15rem 0.5rem;border-radius:50px;margin-left:0.5rem;font-weight:900;letter-spacing:0.5px;box-shadow:0 0 10px rgba(255,215,0,0.5);";
+            span.innerHTML = "<i class='fas fa-crown'></i> PRO";
+            logo.appendChild(span);
+        }
+    }
+}
+document.addEventListener("DOMContentLoaded", updateNavbarPremiumBadge);
+</script>
+{% endblock %}

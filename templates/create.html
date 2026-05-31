@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% block title %}Create AI Reel — VidSnapAI{% endblock %}
+
+{% block content %}
+<section style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:7rem 0 4rem;position:relative;z-index:2;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="text-center mb-5 gsap-reveal">
+                    <div class="section-label mx-auto"><i class="fas fa-wand-magic-sparkles"></i> AI Reel Generator</div>
+                    <h1 class="section-title">Create Your<br><span class="gradient-text">AI-Powered Reel</span></h1>
+                    <p style="color:var(--text-muted);">Upload clips → Write script → Get a viral reel. Under 60 seconds.</p>
+                </div>
+
+                <div class="glass-panel tilt-card gsap-reveal" data-tilt data-tilt-max="3" data-tilt-speed="600" data-tilt-glare data-tilt-max-glare="0.15">
+                    <div class="glass-panel-glow"></div>
+
+                    <form action="/create" method="post" enctype="multipart/form-data" id="createForm">
+
+                        <!-- Step 1: Video Upload -->
+                        <div class="create-step mb-4">
+                            <div class="step-header">
+                                <div class="step-num">1</div>
+                                <div>
+                                    <div class="step-title">Upload Your Video Clips</div>
+                                    <div class="step-sub">MP4, MOV, AVI supported • Max 50MB each</div>
+                                </div>
+                            </div>
+                            <div id="fileInputs">
+                                <div class="file-input-group">
+                                    <label class="file-drop-zone" id="dropZone1" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleFileDrop(event,this)">
+                                        <i class="fas fa-cloud-upload-alt file-drop-icon"></i>
+                                        <span class="file-drop-text">Drop video or click to browse</span>
+                                        <input type="file" name="file1" accept="video/*" required class="file-hidden-input" onchange="updateDropLabel(this)">
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="button" class="add-clip-btn magnetic-btn" onclick="addFileInput()" id="addClipBtn">
+                                <i class="fas fa-plus"></i> Add Another Clip
+                            </button>
+                        </div>
+
+                        <!-- Step 2: Voiceover Script -->
+                        <div class="create-step mb-4">
+                            <div class="step-header">
+                                <div class="step-num">2</div>
+                                <div>
+                                    <div class="step-title">Write Your Voiceover Script</div>
+                                    <div class="step-sub">The AI will read this aloud in a human-like voice</div>
+                                </div>
+                            </div>
+                            <textarea name="text" class="contact-input" rows="4" placeholder="Example: 'The future of content creation is here. No editing. No studio. Just you, your clips, and the power of AI...'" required id="voiceScript" style="resize:vertical;"></textarea>
+                            <div style="display:flex;justify-content:space-between;margin-top:0.4rem;">
+                                <span style="font-size:0.75rem;color:var(--text-dim);">Tip: 20-50 words works best for reels</span>
+                                <span id="charCount" style="font-size:0.75rem;color:var(--text-dim);">0 words</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: ElevenLabs Config -->
+                        <div class="create-step mb-4">
+                            <div class="step-header">
+                                <div class="step-num" style="background:linear-gradient(135deg,rgba(0,242,254,0.3),rgba(112,0,255,0.3));">3</div>
+                                <div>
+                                    <div class="step-title">AI Voice Settings <span style="font-size:0.7rem;background:rgba(0,255,100,0.1);border:1px solid rgba(0,255,100,0.25);color:#00ff64;padding:0.2rem 0.6rem;border-radius:50px;font-weight:700;margin-left:0.5rem;">Optional</span></div>
+                                    <div class="step-sub">Leave blank to use free Google TTS fallback</div>
+                                </div>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="contact-label">ElevenLabs API Key</label>
+                                    <input type="password" name="elevenlabs_key" class="contact-input" placeholder="sk-xi-xxxxxxxxxxxxxxxx" id="apiKey">
+                                </div>
+                                <div class="col-12">
+                                    <label class="contact-label">Choose AI Voice</label>
+                                    <select name="voice_id" class="contact-input" id="voiceSelect" style="cursor:pointer;">
+                                        <option value="21m00Tcm4TlvDq8ikWAM" style="background:#07030f;">🎙️ Rachel — Female Narrator (Best for tutorials)</option>
+                                        <option value="AZnzlk1XhxjcMCf24FCL" style="background:#07030f;">💪 Dom — Male Strong (Best for motivation)</option>
+                                        <option value="EXAVITQu4vr4xnSDxMaL" style="background:#07030f;">🌙 Bella — Female Whisper (Best for ASMR)</option>
+                                        <option value="ErXwobaYiN019PkySvjV" style="background:#07030f;">⚡ Antoni — Male Energetic (Best for hype)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="submit" class="btn-primary-neon magnetic-btn w-100" style="padding:1.2rem;font-size:1.05rem;" id="genBtn">
+                            <i class="fas fa-wand-magic-sparkles"></i> Generate My AI Reel
+                        </button>
+                        <p style="text-align:center;color:var(--text-dim);font-size:0.8rem;margin-top:1rem;">
+                            <i class="fas fa-shield-alt"></i> Your files are processed securely and never shared.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.create-step {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 1.8rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.create-step:hover {
+    border-color: rgba(0, 242, 254, 0.2);
+    box-shadow: 0 0 25px rgba(0, 242, 254, 0.03);
+}
+.step-header {
+    display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.2rem;
+}
+.step-num {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--primary), var(--cyan));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 0.95rem;
+    box-shadow: 0 0 15px rgba(112,0,255,0.4);
+}
+.step-title { font-weight: 800; font-size: 1rem; color: #fff; }
+.step-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+.file-drop-zone {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 2px dashed rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 2rem;
+    cursor: pointer; transition: all 0.3s ease;
+    text-align: center; position: relative;
+    background: rgba(0,0,0,0.2);
+}
+.file-drop-zone:hover, .file-drop-zone.drag-over {
+    border-color: var(--cyan); background: rgba(0,242,254,0.05);
+    box-shadow: 0 0 20px rgba(0,242,254,0.1);
+}
+.file-drop-icon { font-size: 2rem; margin-bottom: 0.5rem; background: linear-gradient(135deg, var(--cyan), var(--primary-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.file-drop-text { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+.file-hidden-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+.file-input-group { margin-bottom: 0.8rem; }
+.add-clip-btn {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-muted); font-weight: 700; font-size: 0.85rem;
+    padding: 0.6rem 1.2rem; border-radius: 50px; cursor: pointer;
+    transition: all 0.3s ease;
+}
+.add-clip-btn:hover { background: rgba(0,242,254,0.1); border-color: rgba(0,242,254,0.3); color: var(--cyan-light); }
+</style>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let fileCounter = 2;
+
+function addFileInput() {
+    if (fileCounter > 5) {
+        alert('Maximum 5 clips on free plan. Upgrade to Pro for more!');
+        return;
+    }
+    const container = document.getElementById('fileInputs');
+    const div = document.createElement('div');
+    div.className = 'file-input-group';
+    div.innerHTML = `
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+            <label class="file-drop-zone" style="flex:1;flex-direction:row;gap:1rem;padding:1rem 1.5rem;" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')">
+                <i class="fas fa-video" style="color:var(--text-dim);font-size:1.2rem;"></i>
+                <span class="file-drop-text" style="text-align:left;">Clip ${fileCounter} — Drop or browse</span>
+                <input type="file" name="file${fileCounter}" accept="video/*" class="file-hidden-input" onchange="updateDropLabel(this)">
+            </label>
+            <button type="button" onclick="this.parentElement.parentElement.remove();" style="width:36px;height:36px;background:rgba(255,50,50,0.15);border:1px solid rgba(255,50,50,0.3);color:#ff5858;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;transition:all 0.3s ease;" onmouseover="this.style.background='rgba(255,50,50,0.3)'" onmouseout="this.style.background='rgba(255,50,50,0.15)'"><i class="fas fa-times"></i></button>
+        </div>
+    `;
+    container.appendChild(div);
+    fileCounter++;
+}
+
+function updateDropLabel(input) {
+    if (input.files[0]) {
+        const label = input.parentElement;
+        const text = label.querySelector('.file-drop-text');
+        const icon = label.querySelector('.file-drop-icon, .fa-video');
+        if (text) text.textContent = '✓ ' + input.files[0].name;
+        if (icon) { icon.className = 'fas fa-check-circle'; icon.style.color = '#00ff64'; }
+        label.style.borderColor = '#00ff64';
+        label.style.background = 'rgba(0,255,100,0.05)';
+    }
+}
+
+function handleFileDrop(e, zone) {
+    e.preventDefault();
+    zone.classList.remove('drag-over');
+    const input = zone.querySelector('input');
+    if (e.dataTransfer.files[0]) {
+        input.files = e.dataTransfer.files;
+        updateDropLabel(input);
+    }
+}
+
+// Word counter function
+function updateWordCount(textarea) {
+    const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+    const el = document.getElementById('charCount');
+    if (el) {
+        el.textContent = words + ' words';
+        el.style.color = words > 60 ? '#ff5858' : words > 40 ? '#ffd700' : 'var(--cyan-light)';
+    }
+}
+
+document.getElementById('voiceScript').addEventListener('input', function() {
+    updateWordCount(this);
+});
+
+// On load query parameter reader
+document.addEventListener("DOMContentLoaded", function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const scriptParam = urlParams.get('script');
+    if (scriptParam) {
+        const textarea = document.getElementById('voiceScript');
+        if (textarea) {
+            textarea.value = decodeURIComponent(scriptParam);
+            updateWordCount(textarea);
+        }
+    }
+});
+
+// Form submit animation
+document.getElementById('createForm').addEventListener('submit', function() {
+    const btn = document.getElementById('genBtn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+    btn.style.opacity = '0.85';
+    btn.disabled = true;
+});
+</script>
+{% endblock %}

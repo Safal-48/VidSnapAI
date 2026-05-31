@@ -1,0 +1,106 @@
+/* CSS 3D Tilt Utilities */
+.scene-3d {
+    perspective: 1200px;
+    transform-style: preserve-3d;
+}
+
+.preserve-3d {
+    transform-style: preserve-3d;
+}
+
+.tilt-card {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+}
+
+/* Layering interior content inside 3D space */
+.tilt-depth-low {
+    transform: translateZ(20px);
+}
+
+.tilt-depth-medium {
+    transform: translateZ(50px);
+}
+
+.tilt-depth-high {
+    transform: translateZ(80px);
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.tilt-depth-ultra {
+    transform: translateZ(120px);
+    filter: drop-shadow(0 15px 25px rgba(112, 0, 255, 0.4));
+}
+
+/* 3D Glass shine reflection overlay */
+.tilt-shine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    pointer-events: none;
+    z-index: 10;
+    mix-blend-mode: overlay;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+.tilt-card:hover .tilt-shine {
+    opacity: 1;
+}
+
+/* Neon grid line animations for 3D backgrounds */
+.cyber-grid-3d {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: 
+        linear-gradient(rgba(112, 0, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(112, 0, 255, 0.08) 1px, transparent 1px);
+    background-size: 50px 50px;
+    top: -50%;
+    left: -50%;
+    transform: rotateX(60deg) translateZ(-100px);
+    animation: grid-scroll 20s linear infinite;
+    z-index: -2;
+    pointer-events: none;
+}
+
+@keyframes grid-scroll {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 0 1000px;
+    }
+}
+
+/* Floating interactive particles */
+.floating-sphere {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--secondary-neon), var(--primary-neon));
+    filter: blur(40px);
+    opacity: 0.15;
+    animation: float-3d 8s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes float-3d {
+    0% {
+        transform: translateY(0) translateZ(0) scale(1);
+    }
+    100% {
+        transform: translateY(-40px) translateZ(50px) scale(1.15);
+    }
+}

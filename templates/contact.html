@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Contact VidSnapAI — We're Here to Help{% endblock %}
+
+{% block content %}
+
+<section class="page-hero section-sm" style="padding-top:7rem;">
+    <div class="container text-center">
+        <div class="section-label mx-auto gsap-reveal"><i class="fas fa-envelope"></i> Get in Touch</div>
+        <h1 class="section-title gsap-reveal">We'd Love to<br><span class="gradient-text">Hear From You.</span></h1>
+        <p class="section-sub mx-auto gsap-reveal" style="max-width:480px;">
+            Bug report? Feature request? Partnership idea? Slide into our inbox and we'll respond within 24 hours.
+        </p>
+    </div>
+</section>
+
+<section class="section" style="padding-top:2rem;">
+    <div class="container">
+        <div class="row g-5 justify-content-center">
+
+            <!-- Contact Info -->
+            <div class="col-lg-4">
+                <div class="gsap-scroll">
+                    {% set channels = [
+                        ('fas fa-envelope', 'Email Us', 'hello@vidsnap.ai', 'For general inquiries, partnerships, and support.', 'mailto:hello@vidsnap.ai'),
+                        ('fab fa-twitter', 'Twitter DM', '@VidSnapAI', 'Quick questions? Hit us on Twitter. We check it daily.', 'https://twitter.com/VidSnapAI'),
+                        ('fab fa-discord', 'Discord', 'Join our Server', 'Connect with 2000+ creators. Get help from the community.', '#'),
+                        ('fas fa-clock', 'Response Time', 'Under 24 Hours', 'We reply to every message. Every single one.', None)
+                    ] %}
+                    {% for icon, label, value, desc, link in channels %}
+                    <div style="display:flex;gap:1.2rem;align-items:flex-start;padding:1.5rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;margin-bottom:1rem;transition:all 0.3s ease;" class="gsap-scroll">
+                        <div style="width:48px;height:48px;background:linear-gradient(135deg,rgba(112,0,255,0.2),rgba(0,242,254,0.1));border:1px solid rgba(112,0,255,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                            <i class="{{ icon }}" style="background:linear-gradient(135deg,var(--cyan),var(--primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.1rem;"></i>
+                        </div>
+                        <div>
+                            <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-dim);margin-bottom:0.2rem;">{{ label }}</div>
+                            {% if link %}
+                            <a href="{{ link }}" style="font-weight:800;font-size:1rem;color:var(--cyan-light);text-decoration:none;display:block;margin-bottom:0.3rem;">{{ value }}</a>
+                            {% else %}
+                            <div style="font-weight:800;font-size:1rem;color:#fff;margin-bottom:0.3rem;">{{ value }}</div>
+                            {% endif %}
+                            <div style="font-size:0.82rem;color:var(--text-muted);line-height:1.5;">{{ desc }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <!-- Office location aesthetic card -->
+                    <div class="glass-panel gsap-scroll" style="padding:2rem;text-align:center;background:linear-gradient(135deg,rgba(112,0,255,0.08),rgba(0,242,254,0.04));border-color:rgba(112,0,255,0.2);">
+                        <i class="fas fa-globe" style="font-size:2rem;background:linear-gradient(135deg,var(--cyan),var(--primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.8rem;display:block;"></i>
+                        <div style="font-weight:800;margin-bottom:0.3rem;">Remote First</div>
+                        <div style="color:var(--text-muted);font-size:0.85rem;">Our team operates across Mumbai, San Francisco, Berlin, and Singapore. We're everywhere you need us.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-7">
+                <div class="glass-panel tilt-card gsap-scroll" data-tilt data-tilt-max="3" style="padding:3.5rem;">
+                    <div class="glass-panel-glow"></div>
+                    <h3 style="font-size:1.8rem;font-weight:900;margin-bottom:0.5rem;">Send Us a Message</h3>
+                    <p style="color:var(--text-muted);margin-bottom:2.5rem;font-size:0.9rem;">We read every submission personally. No bots, no auto-responders.</p>
+
+                    <form action="/contact" method="post" id="contactForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="contact-label">Your Name</label>
+                                <input type="text" name="name" class="contact-input" placeholder="Safal Sharma" required id="contactName">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="contact-label">Email Address</label>
+                                <input type="email" name="email" class="contact-input" placeholder="hello@you.com" required id="contactEmail">
+                            </div>
+                            <div class="col-12">
+                                <label class="contact-label">Subject</label>
+                                <select name="subject" class="contact-input" id="contactSubject" required style="cursor:pointer;">
+                                    <option value="" style="background:#07030f;">Select a topic...</option>
+                                    <option value="Bug Report" style="background:#07030f;">🐛 Bug Report</option>
+                                    <option value="Feature Request" style="background:#07030f;">✨ Feature Request</option>
+                                    <option value="Partnership" style="background:#07030f;">🤝 Partnership</option>
+                                    <option value="Billing" style="background:#07030f;">💳 Billing</option>
+                                    <option value="General" style="background:#07030f;">💬 General Inquiry</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="contact-label">Message</label>
+                                <textarea name="message" class="contact-input" placeholder="Tell us what's on your mind..." rows="6" required id="contactMessage" style="resize:vertical;min-height:150px;"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn-primary-neon magnetic-btn w-100" style="padding:1.1rem;font-size:1rem;" id="submitBtn">
+                                    <i class="fas fa-paper-plane"></i> Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map / aesthetic section -->
+<section class="section-sm" style="padding-bottom:5rem;">
+    <div class="container">
+        <div class="glass-panel text-center gsap-scroll" style="padding:4rem 3rem;background:linear-gradient(135deg,rgba(0,242,254,0.04),transparent);">
+            <div class="section-label mx-auto mb-3"><i class="fas fa-handshake"></i> Partnerships</div>
+            <h3 style="font-size:2rem;font-weight:900;margin-bottom:1rem;">Want to Partner?</h3>
+            <p style="color:var(--text-muted);max-width:500px;margin:0 auto 2rem;">We work with agencies, creator networks, AI companies, and media brands. Let's build something together.</p>
+            <a href="mailto:partnerships@vidsnap.ai" class="btn-primary-neon magnetic-btn d-inline-flex">
+                <i class="fas fa-envelope"></i> partnerships@vidsnap.ai
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    const btn = document.getElementById('submitBtn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    btn.style.opacity = '0.8';
+});
+</script>
+
+{% endblock %}

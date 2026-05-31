@@ -1,0 +1,226 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f0c1b, #201335, #0a0813);
+    --primary-neon: #7000ff;
+    --secondary-neon: #00f2fe;
+    --success-neon: #39ff14;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.08);
+}
+
+body.generating-body {
+    background: var(--bg-gradient);
+    color: #ffffff;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.generating-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+.glow-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 3rem;
+    max-width: 650px;
+    width: 90%;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 
+                0 0 40px rgba(112, 0, 255, 0.15);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.glow-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        transparent, 
+        rgba(0, 242, 254, 0.1), 
+        rgba(112, 0, 255, 0.2), 
+        transparent 60%
+    );
+    animation: rotate-border 6s linear infinite;
+    z-index: -1;
+}
+
+@keyframes rotate-border {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Loader Styles */
+.circular-progress-container {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 2.5rem;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+.progress-ring__circle-bg {
+    stroke: rgba(255, 255, 255, 0.05);
+}
+
+.progress-ring__circle {
+    stroke: url(#loaderGradient);
+    stroke-dasharray: 502; /* 2 * PI * r (r=80) */
+    stroke-dashoffset: 502;
+    transition: stroke-dashoffset 0.5s ease;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 8px var(--secondary-neon));
+}
+
+.progress-percentage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Title and Subtitle */
+.generating-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #ffffff, #d3c4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.generating-subtitle {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.5px;
+}
+
+/* Checklist Timeline */
+.timeline-checklist {
+    text-align: left;
+    max-width: 400px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 1rem;
+}
+
+.timeline-checklist::before {
+    content: '';
+    position: absolute;
+    left: 21px;
+    top: 10px;
+    bottom: 20px;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    opacity: 0.3;
+    transform: translateY(10px);
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.checklist-item.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.checklist-item.completed {
+    opacity: 0.8;
+    transform: translateY(0);
+}
+
+.status-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-right: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.checklist-item.active .status-icon {
+    background: rgba(0, 242, 254, 0.15);
+    border-color: var(--secondary-neon);
+    color: var(--secondary-neon);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+    animation: pulse-ring 1.5s infinite;
+}
+
+.checklist-item.completed .status-icon {
+    background: rgba(57, 255, 20, 0.15);
+    border-color: var(--success-neon);
+    color: var(--success-neon);
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.4);
+}
+
+.checklist-text {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s ease;
+}
+
+.checklist-item.active .checklist-text {
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+.checklist-item.completed .checklist-text {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Spinner inside active icon */
+.spinner-border-sm {
+    width: 12px;
+    height: 12px;
+    border-width: 2px;
+}
+
+@keyframes pulse-ring {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(0, 242, 254, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 242, 254, 0);
+    }
+}

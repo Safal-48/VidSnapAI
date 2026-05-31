@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}About VidSnapAI — The Team Behind the Reel Revolution{% endblock %}
+
+{% block content %}
+
+<!-- Page Hero -->
+<section class="page-hero section-sm" style="padding-top:7rem;">
+    <div class="container text-center">
+        <div class="section-label mx-auto gsap-reveal"><i class="fas fa-users"></i> Our Story</div>
+        <h1 class="section-title gsap-reveal"><span class="gradient-text">Built by Creators,</span><br>For Creators.</h1>
+        <p class="section-sub mx-auto gsap-reveal" style="max-width:600px;">
+            VidSnapAI was born in a late-night hackathon. We were frustrated that making a good reel took hours. We fixed that.
+        </p>
+    </div>
+</section>
+
+<!-- Mission -->
+<section class="section-sm section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 gsap-scroll">
+                <div class="section-label"><i class="fas fa-bullseye"></i> Our Mission</div>
+                <h2 class="section-title">Making AI-Powered<br><span class="gradient-text">Video Creation</span><br>Accessible to All.</h2>
+                <p class="section-sub mb-4">We believe every creator — regardless of skill or budget — deserves access to tools that were once only available to major studios with six-figure editing budgets.</p>
+                <p style="color:var(--text-muted);line-height:1.7;">VidSnapAI democratizes video production. With ElevenLabs AI voices, FFmpeg precision stitching, and an interface anyone can master in minutes — we're levelling the creator playing field.</p>
+            </div>
+            <div class="col-lg-6 gsap-scroll">
+                <div class="glass-panel tilt-card" data-tilt data-tilt-max="5" style="padding:2.5rem; position:relative; overflow:hidden;">
+                    <div class="glass-panel-glow"></div>
+                    <h4 style="font-weight:800;font-size:1.2rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.5rem;">
+                        <i class="fas fa-wand-magic-sparkles" style="color:var(--cyan);"></i> AI Reel Processing Engine
+                    </h4>
+                    
+                    <!-- Video rendering timeline visualizer -->
+                    <div style="background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:1.2rem;margin-bottom:1.2rem;">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.8rem;color:var(--text-muted);">
+                            <span>Clips Normalization (FFmpeg)</span>
+                            <span style="color:var(--cyan-light);font-weight:700;">Complete</span>
+                        </div>
+                        <div class="progress" style="height:6px;background:rgba(255,255,255,0.05);border-radius:50px;overflow:hidden;margin-bottom:1rem;">
+                            <div class="progress-bar" style="width:100%;background:linear-gradient(90deg,var(--primary),var(--cyan));"></div>
+                        </div>
+
+                        <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.8rem;color:var(--text-muted);">
+                            <span>ElevenLabs Voice Synthesis</span>
+                            <span style="color:#00ff64;font-weight:700;">Active (85%)</span>
+                        </div>
+                        <div class="progress" style="height:6px;background:rgba(255,255,255,0.05);border-radius:50px;overflow:hidden;margin-bottom:1rem;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width:85%;background:linear-gradient(90deg,var(--primary-light),#00ff64);"></div>
+                        </div>
+
+                        <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.8rem;color:var(--text-muted);">
+                            <span>FFmpeg Audio Mixing (amix)</span>
+                            <span style="color:var(--pink);font-weight:700;">Queued</span>
+                        </div>
+                        <div class="progress" style="height:6px;background:rgba(255,255,255,0.05);border-radius:50px;overflow:hidden;">
+                            <div class="progress-bar" style="width:30%;background:linear-gradient(90deg,var(--primary),var(--pink));"></div>
+                        </div>
+                    </div>
+                    
+                    <div style="display:flex;gap:1rem;">
+                        <div style="flex:1;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:1rem;text-align:center;">
+                            <div style="font-size:1.8rem;font-weight:900;color:var(--cyan-light);">98%</div>
+                            <div style="font-size:0.75rem;color:var(--text-muted);">Audio Clarity Score</div>
+                        </div>
+                        <div style="flex:1;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:1rem;text-align:center;">
+                            <div style="font-size:1.8rem;font-weight:900;color:var(--pink);">10x</div>
+                            <div style="font-size:0.75rem;color:var(--text-muted);">Stitching Speed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Smart Engine Features -->
+<section class="section">
+    <div class="container">
+        <div class="text-center mb-5 gsap-scroll">
+            <div class="section-label"><i class="fas fa-brain"></i> Advanced AI Reel Engine</div>
+            <h2 class="section-title">Engineered for<br><span class="gradient-text">Maximum Short-Form Retention</span></h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card tilt-card gsap-scroll" data-tilt data-tilt-max="10" style="height:100%;">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-closed-captioning feature-icon"></i>
+                    </div>
+                    <h3>Dynamic Kinetic Captions</h3>
+                    <p>High-contrast, word-by-word active text highlights that keep viewers glued to the screen. 15% increase in baseline retention!</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card tilt-card gsap-scroll" data-tilt data-tilt-max="10" style="height:100%;">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-volume-up feature-icon"></i>
+                    </div>
+                    <h3>Soundtrack Auto-Ducking</h3>
+                    <p>Smarter background music volume automation. Automatically ducks soundtracks to 15% during voice delivery, returning to full scale in gaps.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card tilt-card gsap-scroll" data-tilt data-tilt-max="10" style="height:100%;">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-crop-alt feature-icon"></i>
+                    </div>
+                    <h3>Smart Action Crop (9:16)</h3>
+                    <p>Built-in crops focus directly on movement coordinates. Safely normalizes standard widescreen footage into vertical frames without losing action.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card tilt-card gsap-scroll" data-tilt data-tilt-max="10" style="height:100%;">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-lightbulb feature-icon"></i>
+                    </div>
+                    <h3>AI Hook Intelligence</h3>
+                    <p>Analyzes scripts and highlights the opening 3-second hook for maximum algorithm impact. Never write a flat intro again.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Values -->
+<section class="section">
+    <div class="container">
+        <div class="text-center mb-5 gsap-scroll">
+            <div class="section-label"><i class="fas fa-heart"></i> What We Stand For</div>
+            <h2 class="section-title">Our <span class="gradient-text">Core Values</span></h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="feature-card tilt-card gsap-scroll" data-tilt data-tilt-max="10">
+                    <div class="feature-icon-wrap"><i class="fas fa-lock-open feature-icon"></i></div>
+                    <h3>Open Access</h3>
+                    <p>We believe the best creative tools should be available to everyone. Our free tier has no time limit. Upgrade only when you need more.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="feature-card tilt-card gsap-scroll" data-tilt data-tilt-max="10">
+                    <div class="feature-icon-wrap"><i class="fas fa-bolt feature-icon"></i></div>
+                    <h3>Speed First</h3>
+                    <p>Every second of processing time we save is a second you can spend creating. Our pipeline is obsessively optimized for speed.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="feature-card tilt-card gsap-scroll" data-tilt data-tilt-max="10">
+                    <div class="feature-icon-wrap"><i class="fas fa-shield-alt feature-icon"></i></div>
+                    <h3>Creator First</h3>
+                    <p>You own everything you create. Your content, your data, your files. We're just the engine — you're the driver.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section-sm">
+    <div class="container">
+        <div class="glass-panel text-center gsap-scroll" style="background:linear-gradient(135deg,rgba(112,0,255,0.1),rgba(0,242,254,0.05));border-color:rgba(112,0,255,0.25);padding:4rem 3rem;">
+            <h2 class="section-title" style="font-size:clamp(2rem,4vw,3rem);">Ready to Join the<br><span class="gradient-text">Creator Revolution?</span></h2>
+            <div class="hero-actions justify-content-center mt-4">
+                <a href="/create" class="btn-primary-neon magnetic-btn"><i class="fas fa-wand-magic-sparkles"></i> Create Your First Reel</a>
+                <a href="/pricing" class="btn-ghost magnetic-btn">See Pricing</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

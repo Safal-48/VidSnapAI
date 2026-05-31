@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Generating Reel - AI Reel Generator{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/generating.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="generating-body">
+    <div class="container generating-container">
+        <div class="glow-card tilt-card preserve-3d">
+            <div class="tilt-shine"></div>
+            
+            <div class="preserve-3d tilt-depth-medium">
+                <!-- Circular Progress Ring -->
+                <div class="circular-progress-container">
+                    <svg class="progress-ring" width="180" height="180">
+                        <defs>
+                            <linearGradient id="loaderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00f2fe" />
+                                <stop offset="100%" stop-color="#7000ff" />
+                            </linearGradient>
+                        </defs>
+                        <circle 
+                            class="progress-ring__circle-bg" 
+                            stroke-width="8" 
+                            fill="transparent" 
+                            r="80" 
+                            cx="90" 
+                            cy="90"
+                        />
+                        <circle 
+                            class="progress-ring__circle" 
+                            stroke-width="8" 
+                            fill="transparent" 
+                            r="80" 
+                            cx="90" 
+                            cy="90" 
+                            id="progressCircle"
+                        />
+                    </svg>
+                    <div class="progress-percentage" id="progressText">0%</div>
+                </div>
+
+                <!-- Title & Subtitle -->
+                <h1 class="generating-title">Generating Your AI Reel</h1>
+                <p class="generating-subtitle">Our engine is compiling and enhancing your media files...</p>
+
+                <!-- Checklist Timeline -->
+                <div class="timeline-checklist">
+                    <div class="checklist-item active" id="step1">
+                        <div class="status-icon">
+                            <div class="spinner-border spinner-border-sm" role="status"></div>
+                        </div>
+                        <span class="checklist-text">Uploading video clips...</span>
+                    </div>
+                    
+                    <div class="checklist-item" id="step2">
+                        <div class="status-icon"><i class="fas fa-circle-notch"></i></div>
+                        <span class="checklist-text">Analyzing video elements & scenes...</span>
+                    </div>
+                    
+                    <div class="checklist-item" id="step3">
+                        <div class="status-icon"><i class="fas fa-circle-notch"></i></div>
+                        <span class="checklist-text">Synchronizing clips to audio beat...</span>
+                    </div>
+                    
+                    <div class="checklist-item" id="step4">
+                        <div class="status-icon"><i class="fas fa-circle-notch"></i></div>
+                        <span class="checklist-text">Synthesizing AI voiceover captioning...</span>
+                    </div>
+                    
+                    <div class="checklist-item" id="step5">
+                        <div class="status-icon"><i class="fas fa-circle-notch"></i></div>
+                        <span class="checklist-text">Seamlessly rendering final reel...</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const circle = document.getElementById("progressCircle");
+        const progressText = document.getElementById("progressText");
+        
+        const radius = circle.r.baseVal.value;
+        const circumference = radius * 2 * Math.PI;
+        
+        // Initial setup for circle offset
+        circle.style.strokeDasharray = `${circumference} ${circumference}`;
+        circle.style.strokeDashoffset = circumference;
+        
+        function setProgress(percent) {
+            const offset = circumference - (percent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+            progressText.innerText = Math.round(percent) + "%";
+        }
+
+        // Timeline management
+        const steps = [
+            { id: "step1", text: "Uploading video clips...", duration: 15 },
+            { id: "step2", text: "Analyzing video elements & scenes...", duration: 25 },
+            { id: "step3", text: "Synchronizing clips to audio beat...", duration: 20 },
+            { id: "step4", text: "Synthesizing AI voiceover captioning...", duration: 20 },
+            { id: "step5", text: "Seamlessly rendering final reel...", duration: 20 }
+        ];
+
+        let currentPercent = 0;
+        let currentStepIndex = 0;
+        const totalDuration = 6000; // 6 seconds
+        const updateInterval = 50; // Update every 50ms
+        const stepsCount = steps.length;
+        
+        const timer = setInterval(() => {
+            currentPercent += (updateInterval / totalDuration) * 100;
+            if (currentPercent >= 100) {
+                currentPercent = 100;
+                setProgress(currentPercent);
+                clearInterval(timer);
+                
+                // Finalize the last step
+                const lastStep = document.getElementById(steps[stepsCount - 1].id);
+                lastStep.className = "checklist-item completed";
+                lastStep.querySelector(".status-icon").innerHTML = '<i class="fas fa-check"></i>';
+                
+                // Redirect to success screen after a tiny delay
+                setTimeout(() => {
+                    window.location.href = "{{ url_for('success', session_id=session_id) }}";
+                }, 500);
+                return;
+            }
+
+            setProgress(currentPercent);
+
+            // Determine which step should be active
+            const expectedStepIndex = Math.min(
+                Math.floor((currentPercent / 100) * stepsCount),
+                stepsCount - 1
+            );
+
+            if (expectedStepIndex !== currentStepIndex) {
+                // Complete previous step
+                const prevStep = document.getElementById(steps[currentStepIndex].id);
+                prevStep.className = "checklist-item completed";
+                prevStep.querySelector(".status-icon").innerHTML = '<i class="fas fa-check"></i>';
+
+                // Set new step as active
+                currentStepIndex = expectedStepIndex;
+                const nextStep = document.getElementById(steps[currentStepIndex].id);
+                nextStep.className = "checklist-item active";
+                nextStep.querySelector(".status-icon").innerHTML = '<div class="spinner-border spinner-border-sm" role="status"></div>';
+            }
+        }, updateInterval);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block title %}Reel Ready - VidSnapAI{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/success.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tilt.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="success-body scene-3d" style="position: relative; overflow: hidden; padding-bottom: 5rem;">
+    <!-- Cyber backgrounds -->
+    <div class="cyber-grid-3d" style="opacity: 0.5;"></div>
+    <div class="floating-sphere" style="width: 300px; height: 300px; top: 15%; right: -5%; filter: blur(60px); opacity: 0.1;"></div>
+    <div class="floating-sphere" style="width: 400px; height: 400px; bottom: 5%; left: -10%; filter: blur(80px); opacity: 0.15; animation-delay: -4s;"></div>
+
+    <div class="container success-container preserve-3d">
+        
+        <!-- Header -->
+        <div class="success-header tilt-depth-medium">
+            <h1 class="success-title">Your AI Reel is Ready!</h1>
+            <p class="success-subtitle">Stitched, synchronized, and optimized for engagement</p>
+        </div>
+
+        <!-- Layout Grid -->
+        <div class="success-grid preserve-3d">
+            
+            <!-- Left Side: Dashboard -->
+            <div class="dashboard-card tilt-card">
+                <div class="tilt-shine"></div>
+                <div class="preserve-3d tilt-depth-medium">
+                    <div class="badge-success-neon">
+                        <i class="fas fa-check-circle"></i> AI Generation Complete
+                    </div>
+                    
+                    <h2 class="reel-meta-title">{{ reel.title }}</h2>
+                    
+                    <div class="reel-metadata-list">
+                        <div class="meta-item">
+                            <div class="meta-label">Stitched Clips</div>
+                            <div class="meta-val">{{ reel.videos|length }} Video File(s) Uploaded</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Selected Soundtrack</div>
+                            <div class="meta-val">Track #{{ reel.song.replace('.mp3', '') }} (Background Beat)</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Created At</div>
+                            <div class="meta-val">{{ reel.timestamp }}</div>
+                        </div>
+                        <div class="meta-item flex-column border-0 mb-0 pb-0">
+                            <div class="meta-label mb-2">Voiceover Captions Text</div>
+                            <div class="meta-val text-block">
+                                "{{ reel.text }}"
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="action-buttons-group">
+                        <a href="{{ url_for('static', filename=reel.final_video) }}" download class="action-btn-primary">
+                            <i class="fas fa-download"></i> Download Reel
+                        </a>
+                        <a href="/gallery" class="action-btn-secondary">
+                            <i class="fas fa-images"></i> Reel Gallery
+                        </a>
+                        <a href="/create" class="action-btn-secondary w-100" style="grid-column: span 2;">
+                            <i class="fas fa-plus"></i> Create Another Reel
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Phone Mockup -->
+            <div class="phone-mockup-wrapper preserve-3d">
+                <div class="phone-chassis">
+                    
+                    <!-- Top notch -->
+                    <div class="phone-notch">
+                        <div class="phone-notch-camera"></div>
+                        <div class="phone-notch-speaker"></div>
+                    </div>
+
+                    <!-- Screen -->
+                    <div class="phone-screen">
+                        <div class="reels-player-container" id="playerContainer">
+                            
+                            <!-- Video elements (Single stitched mp4 containing mixed voiceover and background song) -->
+                            <video id="reelVideo" class="reel-video" src="{{ url_for('static', filename=reel.final_video) }}" loop playsinline></video>
+
+                            <!-- Custom Play/Pause Overlay Button -->
+                            <div class="player-controls">
+                                <button id="playBtn" class="play-pause-btn">
+                                    <i id="playIcon" class="fas fa-play"></i>
+                                </button>
+                            </div>
+
+                            <!-- Captains/Subtitles layer overlay -->
+                            <div class="reel-captions-overlay" id="captionsOverlay"></div>
+
+                            <!-- Instagram Reels Side UI overlay -->
+                            <div class="reels-ui-overlay">
+                                <div class="reels-header">
+                                    <i class="fas fa-chevron-left"></i>
+                                    <span>Reels</span>
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                
+                                <div class="reels-bottom">
+                                    <!-- Left: Creator metadata -->
+                                    <div class="reels-creator-info">
+                                        <div class="creator-handle">
+                                            <div class="creator-avatar" style="background: url('{{ url_for('static', filename='1.jpg') }}') center/cover;"></div>
+                                            <span class="creator-name">vidsnap_ai</span>
+                                            <span class="follow-badge">Follow</span>
+                                        </div>
+                                        <div class="audio-track-name">
+                                            <i class="fas fa-music"></i>
+                                            <marquee scrollamount="3">Original Audio • Track #{{ reel.song.replace('.mp3', '') }}</marquee>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Right: Action Sidebar -->
+                                    <div class="reels-sidebar-actions">
+                                        <button class="sidebar-icon-btn" onclick="toggleLike(this)">
+                                            <i class="fas fa-heart" id="likeIcon"></i>
+                                            <span id="likeCount">12.5K</span>
+                                        </button>
+                                        <button class="sidebar-icon-btn" onclick="alert('Comments are loaded dynamically in-app.');">
+                                            <i class="fas fa-comment"></i>
+                                            <span>342</span>
+                                        </button>
+                                        <button class="sidebar-icon-btn" onclick="alert('Link copied to clipboard!');">
+                                            <i class="fas fa-paper-plane"></i>
+                                            <span>Share</span>
+                                        </button>
+                                        <div class="music-disc-wrapper" id="musicDisc">
+                                            <i class="fas fa-compact-disc"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const text = {{ reel.text | tojson }};
+        
+        const videoElement = document.getElementById("reelVideo");
+        const playerContainer = document.getElementById("playerContainer");
+        const playBtn = document.getElementById("playBtn");
+        const playIcon = document.getElementById("playIcon");
+        const captionsOverlay = document.getElementById("captionsOverlay");
+        const musicDisc = document.getElementById("musicDisc");
+        const chassis = document.querySelector(".phone-chassis");
+        
+        let isPlaying = false;
+        
+        // Prepare captions structure
+        const words = text.split(/\s+/).filter(w => w.length > 0);
+        
+        // Synchronized Play/Pause
+        function togglePlay() {
+            if (isPlaying) {
+                videoElement.pause();
+                playIcon.className = "fas fa-play";
+                musicDisc.style.animationPlayState = "paused";
+                isPlaying = false;
+            } else {
+                videoElement.play().catch(e => console.log("Video auto play prevented", e));
+                playIcon.className = "fas fa-pause";
+                musicDisc.style.animationPlayState = "running";
+                isPlaying = true;
+            }
+        }
+        
+        playerContainer.addEventListener("click", function(e) {
+            if (e.target.closest(".reels-sidebar-actions") || e.target.closest(".reels-header")) {
+                return;
+            }
+            togglePlay();
+        });
+        
+        playBtn.addEventListener("click", function(e) {
+            e.stopPropagation();
+            togglePlay();
+        });
+        
+        // Caption word synchronization logic based on single video timeupdate
+        videoElement.addEventListener("timeupdate", function() {
+            if (videoElement.duration) {
+                const currentTime = videoElement.currentTime;
+                const duration = videoElement.duration;
+                
+                renderCaptions(currentTime, duration);
+            }
+        });
+        
+        function renderCaptions(currentTime, duration) {
+            const wordCount = words.length;
+            if (wordCount === 0) return;
+            
+            // Loop words across the total length of the stitched video
+            const percent = currentTime / duration;
+            const targetWordIndex = Math.min(Math.floor(percent * wordCount), wordCount - 1);
+            
+            const startIdx = Math.max(0, targetWordIndex - 1);
+            const endIdx = Math.min(wordCount, targetWordIndex + 2);
+            
+            let captionsHtml = "";
+            for (let i = startIdx; i < endIdx; i++) {
+                let statusClass = "";
+                if (i < targetWordIndex) {
+                    statusClass = "previous";
+                } else if (i === targetWordIndex) {
+                    statusClass = "active";
+                }
+                
+                captionsHtml += `<span class="reel-caption-word ${statusClass}">${words[i]}</span> `;
+            }
+            
+            captionsOverlay.innerHTML = captionsHtml;
+        }
+        
+        // Initial caption load
+        if (words.length > 0) {
+            captionsOverlay.innerHTML = `<span class="reel-caption-word active">${words[0]}</span>`;
+        }
+        
+        // 3D Isometric phone chassis tilt tracking across the viewport
+        document.addEventListener("mousemove", e => {
+            const x = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2);
+            const y = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
+            
+            // Base isometric angles
+            const baseRotateY = -20;
+            const baseRotateX = 15;
+            
+            // Maximum tilt adjustments
+            const maxTiltY = 25;
+            const maxTiltX = 20;
+            
+            chassis.style.transform = `rotateY(${baseRotateY + (x * maxTiltY)}deg) rotateX(${baseRotateX - (y * maxTiltX)}deg)`;
+        });
+    });
+
+    // Custom Interactive Like Button
+    function toggleLike(btn) {
+        const icon = btn.querySelector("#likeIcon");
+        const countSpan = btn.querySelector("#likeCount");
+        let isLiked = icon.classList.contains("text-danger");
+        
+        if (isLiked) {
+            icon.classList.remove("text-danger", "fa-solid");
+            icon.classList.add("fa-regular");
+            countSpan.innerText = "12.5K";
+        } else {
+            icon.classList.remove("fa-regular");
+            icon.classList.add("text-danger", "fa-solid");
+            countSpan.innerText = "12.6K";
+            
+            icon.style.transform = "scale(1.4)";
+            setTimeout(() => {
+                icon.style.transform = "scale(1)";
+            }, 200);
+        }
+    }
+</script>
+{% endblock %}
